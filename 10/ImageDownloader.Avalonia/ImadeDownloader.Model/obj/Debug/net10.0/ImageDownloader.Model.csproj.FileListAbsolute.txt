@@ -1,0 +1,13 @@
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\bin\Debug\net10.0\ImageDownloader.Model.deps.json
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\bin\Debug\net10.0\ImageDownloader.Model.dll
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\bin\Debug\net10.0\ImageDownloader.Model.pdb
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.csproj.AssemblyReference.cache
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.AssemblyInfoInputs.cache
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.AssemblyInfo.cs
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.csproj.CoreCompileInputs.cache
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.sourcelink.json
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.dll
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\refint\ImageDownloader.Model.dll
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ImageDownloader.Model.pdb
+C:\Users\KO8DQJ\Documents\eva_stuff\10\ImageDownloader.Avalonia\ImadeDownloader.Model\obj\Debug\net10.0\ref\ImageDownloader.Model.dll

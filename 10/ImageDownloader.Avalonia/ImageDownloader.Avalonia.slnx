@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="ImadeDownloader.Model/ImageDownloader.Model.csproj" />
+  <Project Path="ImageDownloader.Avalonia/ImageDownloader.Avalonia.Android/ImageDownloader.Avalonia.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="ImageDownloader.Avalonia/ImageDownloader.Avalonia.Browser/ImageDownloader.Avalonia.Browser.csproj" />
+  <Project Path="ImageDownloader.Avalonia/ImageDownloader.Avalonia.Desktop/ImageDownloader.Avalonia.Desktop.csproj" />
+  <Project Path="ImageDownloader.Avalonia/ImageDownloader.Avalonia.iOS/ImageDownloader.Avalonia.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="ImageDownloader.Avalonia/ImageDownloader.Avalonia/ImageDownloader.Avalonia.csproj" />
+</Solution>

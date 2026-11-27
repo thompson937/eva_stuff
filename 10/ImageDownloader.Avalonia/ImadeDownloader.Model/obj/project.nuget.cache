@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "0VTcTr4eZSY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\10\\ImageDownloader.Avalonia\\ImadeDownloader.Model\\ImageDownloader.Model.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\KO8DQJ\\.nuget\\packages\\htmlagilitypack\\1.13.1\\htmlagilitypack.1.13.1.nupkg.sha512"
+  ],
+  "logs": []
+}
