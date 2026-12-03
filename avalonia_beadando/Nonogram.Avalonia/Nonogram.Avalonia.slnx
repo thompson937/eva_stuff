@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="Nonogram.Avalonia.Model/Nonogram.Model.csproj" />
+  <Project Path="Nonogram.Avalonia/Nonogram.Avalonia.Android/Nonogram.Avalonia.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Nonogram.Avalonia/Nonogram.Avalonia.Browser/Nonogram.Avalonia.Browser.csproj" />
+  <Project Path="Nonogram.Avalonia/Nonogram.Avalonia.Desktop/Nonogram.Avalonia.Desktop.csproj" />
+  <Project Path="Nonogram.Avalonia/Nonogram.Avalonia.iOS/Nonogram.Avalonia.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Nonogram.Avalonia/Nonogram.Avalonia/Nonogram.Avalonia.csproj" />
+</Solution>

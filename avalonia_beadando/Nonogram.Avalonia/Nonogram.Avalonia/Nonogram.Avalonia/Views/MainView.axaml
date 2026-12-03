@@ -1,0 +1,182 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nonogram.Avalonia.ViewModels"
+             x:Class="Nonogram.Avalonia.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.clue">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="TextBlock.clue.cleared">
+            <Setter Property="Foreground" Value="LightGray"/>
+        </Style>
+
+        <Style Selector="Border.cell">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="BorderThickness" Value="1.0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Border.cell.selected">
+            <Setter Property="Background" Value="Black"/>
+        </Style>
+        <Style Selector="Border.cell:disabled">
+            <Setter Property="Cursor" Value="Arrow"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open..." Command="{Binding LoadGameCommand}" InputGesture="Ctrl+O"/>
+                <MenuItem Header="_Save..." Command="{Binding SaveGameCommand}" InputGesture="Ctrl+S"/>
+                <Separator/>
+                <MenuItem Header="_New...">
+
+                    <MenuItem Header="5x5">
+                        <MenuItem Header="Bomb" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="bomb_5x5"/>
+                        <MenuItem Header="Leaf" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="leaf_5x5"/>
+                        <MenuItem Header="Smiley" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="smiley_5x5"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="5"/>
+                    </MenuItem>
+
+                    <MenuItem Header="10x10">
+                        <MenuItem Header="Donut" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="donut_10x10"/>
+                        <MenuItem Header="Book" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="book_10x10"/>
+                        <MenuItem Header="Heart" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="heart_10x10"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="10"/>
+                    </MenuItem>
+
+                    <MenuItem Header="15x15">
+                        <MenuItem Header="Goomba" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="goomba_15x15"/>
+                        <MenuItem Header="Star" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="star_15x15"/>
+                        <MenuItem Header="Wardrobe" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="wardrobe_15x15"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="15"/>
+                    </MenuItem>
+
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="E_xit" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Top" Background="#F0F0F0" Padding="12,8" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto, *, Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="Lives:" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Lives}" FontWeight="Bold" Foreground="Crimson"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="Time:" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding FormattedTime}" FontFamily="Consolas" FontSize="15"/>
+                </StackPanel>
+
+                <Button Grid.Column="4"
+                        Content="{Binding PlayPauseButtonText}"
+                        Command="{Binding TogglePauseCommand}"
+                        Width="80"
+                        HorizontalContentAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Grid Margin="16" RowDefinitions="Auto, *" ColumnDefinitions="Auto, *">
+
+            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2"
+                    Background="#EAEAEA"
+                    IsVisible="{Binding IsPaused}"
+                    ZIndex="10">
+                <TextBlock Text="GAME PAUSED"
+                            FontSize="24"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+            </Border>
+
+            <ItemsControl Grid.Row="1" Grid.Column="0"
+                            ItemsSource="{Binding ColumnClues}"
+                            IsVisible="{Binding !IsPaused}"
+                            Margin="0,0,0,8">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" Columns="{Binding BoardSize}"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ClueViewModel">
+                        <TextBlock Text="{Binding Text}"
+                                    Classes="clue"
+                                    Classes.cleared="{Binding IsCleared}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom"
+                                    TextAlignment="Center"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ItemsControl Grid.Row="0" Grid.Column="1"
+                            ItemsSource="{Binding RowClues}"
+                            IsVisible="{Binding !IsPaused}"
+                            Margin="0,0,8,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="1" Rows="{Binding BoardSize}"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ClueViewModel">
+                        <TextBlock Text="{Binding Text}"
+                                    Classes="clue"
+                                    Classes.cleared="{Binding IsCleared}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+                        
+                <ItemsControl Grid.Row="0" Grid.Column="0"
+                                ItemsSource="{Binding Cells}"
+                                IsVisible="{Binding !IsPaused}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="{Binding BoardSize}" Columns="{Binding BoardSize}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CellViewModel">
+                            <Border Classes="cell"
+                                    Classes.selected="{Binding IsSelected}"
+                                    IsEnabled="{Binding IsEnabled}"
+                                    MinWidth="50" MinHeight="50"
+                                    PointerPressed="OnCellPointerPressed"
+                                    PointerEntered="OnCellPointerEntered">
+                                <Viewbox Margin="4">
+                                    <TextBlock Text="{Binding DisplayText}"
+                                                FontFamily="Consolas"
+                                                FontWeight="Bold"
+                                                Foreground="Black"/>
+                                </Viewbox>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,171 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\views\\mainview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\views\\mainview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\app.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\app.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\views\\mainview.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\views\\mainview.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1388773-0C6C-0919-C0EF-01E433A8233C}|Nonogram.Avalonia.Model\\Nonogram.Model.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia.model\\model\\nonogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D1388773-0C6C-0919-C0EF-01E433A8233C}|Nonogram.Avalonia.Model\\Nonogram.Model.csproj|solutionrelative:nonogram.avalonia.model\\model\\nonogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\viewmodels\\cellviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\viewmodels\\cellviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\viewmodels\\delegatecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\viewmodels\\delegatecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|c:\\users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\nonogram.avalonia\\nonogram.avalonia\\nonogram.avalonia\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1520232D-49A3-6185-62C6-D8D1B2582214}|Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia.csproj|solutionrelative:nonogram.avalonia\\nonogram.avalonia\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.axaml",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-03T19:08:01.992Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainView.axaml.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAmwBgAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:57:16.897Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Nonogram.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia.Model\\Model\\Nonogram.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia.Model\\Model\\Nonogram.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia.Model\\Model\\Nonogram.cs",
+              "RelativeToolTip": "Nonogram.Avalonia.Model\\Model\\Nonogram.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:51:48.827Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CellViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\CellViewModel.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\CellViewModel.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\CellViewModel.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\CellViewModel.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAYwGcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:40:28.722Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DelegateCommand.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\DelegateCommand.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\DelegateCommand.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\DelegateCommand.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\DelegateCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T16:59:34.231Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.axaml.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\App.axaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T16:55:34.99Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ViewModelBase.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\ViewModelBase.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\ViewModelBase.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\ViewModelBase.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\ViewModelBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T16:53:28.605Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainView.axaml",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\Views\\MainView.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-01T16:48:12.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "Nonogram.Avalonia\\Nonogram.Avalonia\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAwwBUAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T16:48:11.852Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
