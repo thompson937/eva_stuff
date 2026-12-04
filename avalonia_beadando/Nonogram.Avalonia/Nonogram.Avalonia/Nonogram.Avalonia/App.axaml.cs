@@ -1,13 +1,17 @@
 ﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Nonogram.Avalonia.ViewModels;
 using Nonogram.Avalonia.Views;
+using System;
 
 namespace Nonogram.Avalonia;
 
 public partial class App : Application
 {
+    public static Func<Control>? CreateView { get; set; }
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -18,23 +22,24 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        var vm = new MainViewModel();
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
+            desktop.MainWindow = new Window
             {
-                DataContext = new MainViewModel()
+                Title = "Nonogram",
+                Width = 700,
+                Height = 750,
+                Content = CreateView?.Invoke(),
+                DataContext = vm
             };
         }
-        else if (ApplicationLifetime is IActivityApplicationLifetime singleViewFactoryApplicationLifetime)
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleView)
         {
-            singleViewFactoryApplicationLifetime.MainViewFactory = () => new MainView { DataContext = new MainViewModel() };
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            singleViewPlatform.MainView = new MainView
-            {
-                DataContext = new MainViewModel()
-            };
+            var view = CreateView?.Invoke();
+            if (view != null) view.DataContext = vm;
+            singleView.MainView = view;
         }
 
         base.OnFrameworkInitializationCompleted();

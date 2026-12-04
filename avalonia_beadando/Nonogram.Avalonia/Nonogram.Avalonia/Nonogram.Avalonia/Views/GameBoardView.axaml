@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nonogram.Avalonia.ViewModels"
+             x:Class="Nonogram.Avalonia.Views.GameBoardView"
+             x:DataType="vm:MainViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="TextBlock.hint.cleared">
+            <Setter Property="Foreground" Value="LightGray"/>
+        </Style>
+
+        <Style Selector="Button.cell">
+            <Setter Property="Background" Value="LightGray"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.cell:pointerover">
+            <Setter Property="Background" Value="Gray"/>
+        </Style>
+        <Style Selector="Button.cell.selected">
+            <Setter Property="Background" Value="Black"/>
+        </Style>
+
+        <Style Selector="Button.cell:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="TextBlock.Foreground" Value="Black"/>
+        </Style>
+
+        <Style Selector="Button.cell.selected /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.cell.selected:disabled /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.cell.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Black"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- Status Bar (Lives, Timer, Pause Button) -->
+        <Border DockPanel.Dock="Top" Background="#F0F0F0" Padding="24,8" BorderBrush="#CCCCCC">
+            <Grid ColumnDefinitions="Auto, *, Auto, *, Auto">
+
+                <TextBlock Grid.Column="0" Text="{Binding Lives}" FontWeight="Bold" Foreground="Crimson"/>
+
+                <TextBlock Grid.Column="1" Text="{Binding FormattedTime}" FontFamily="Consolas" FontSize="15"/>
+
+
+                <Button Grid.Column="2"
+                        Content="{Binding PlayPauseButtonText}"
+                        Command="{Binding TogglePauseCommand}"
+                        Width="80"
+                        HorizontalContentAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Játéktér -->
+        <Grid Margin="16" RowDefinitions="Auto, *" ColumnDefinitions="Auto, *">
+            <!-- Pause Overlay -->
+            <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2"
+                    Background="#EAEAEA"
+                    IsVisible="{Binding IsPaused}"
+                    ZIndex="10">
+                <TextBlock Text="PAUSED"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Oszlopok -->
+            <Viewbox Grid.Row="1" Grid.Column="0" IsVisible="{Binding !IsPaused}" Width="500" Height="200">
+                <ItemsControl ItemsSource="{Binding ColumnHints}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HintViewModel">
+                            <TextBlock Text="{Binding Text}" Margin="5" MinWidth="20"
+                                       Classes="hint" Classes.cleared="{Binding IsCleared}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox>
+            <!-- <Viewbox Grid.Row="1" Grid.Column="0" Stretch="Uniform" IsVisible="{Binding !IsPaused}" Margin="0,0,0,0">
+                <ItemsControl Width="300" ItemsSource="{Binding ColumnClues}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" Columns="{Binding BoardSize}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ClueViewModel">
+                            <TextBlock Text="{Binding Text}" Classes="clue" Classes.cleared="{Binding IsCleared}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top" TextAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox> -->
+
+            <!-- Sorok -->
+            <Viewbox Grid.Row="0" Grid.Column="1" IsVisible="{Binding !IsPaused}" Height="500" Width="200">
+                <ItemsControl ItemsSource="{Binding RowHints}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HintViewModel">
+                            <TextBlock Text="{Binding Text}" Margin="5"
+                                       Classes="hint" Classes.cleared="{Binding IsCleared}"
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox>
+            <!-- <Viewbox Grid.Row="0" Grid.Column="1" Stretch="Uniform" IsVisible="{Binding !IsPaused}" Margin="0,0,0,0">
+                <ItemsControl Height="300" ItemsSource="{Binding RowClues}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="1" Rows="{Binding BoardSize}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ClueViewModel">
+                            <TextBlock Text="{Binding Text}" Classes="clue" Classes.cleared="{Binding IsCleared}"
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox> -->
+
+            <!-- Pálya Viewbox -->
+            <Viewbox Grid.Row="0" Grid.Column="0" Stretch="Uniform" IsVisible="{Binding !IsPaused}"
+                     Width="500" Height="500">
+                <ItemsControl ItemsSource="{Binding Cells}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="{Binding BoardSize}" Columns="{Binding BoardSize}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CellViewModel">
+                                <Button Margin="5"
+                                        Classes="cell"
+                                        Classes.selected="{Binding IsSelected}"
+                                        Command="{Binding SelectCommand}"
+                                        PointerEntered="OnCellPointerEntered"
+                                        >
+                                    <TextBlock Text="{Binding DisplayText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontFamily="Consolas"/>
+                                </Button>
+                        </DataTemplate>
+                        <!-- <DataTemplate x:DataType="vm:CellViewModel">
+                            <Border Classes="cell"
+                                    Classes.selected="{Binding IsSelected}"
+                                    IsEnabled="{Binding IsEnabled}"
+                                    PointerPressed="OnCellPointerPressed"
+                                    PointerEntered="OnCellPointerEntered">
+                                <Viewbox Margin="4">
+                                    <TextBlock Text="{Binding DisplayText}" FontFamily="Consolas" FontWeight="Bold" Foreground="Black"/>
+                                </Viewbox>
+                            </Border>
+                        </DataTemplate> -->
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox>
+        </Grid>
+    </DockPanel>
+</UserControl>

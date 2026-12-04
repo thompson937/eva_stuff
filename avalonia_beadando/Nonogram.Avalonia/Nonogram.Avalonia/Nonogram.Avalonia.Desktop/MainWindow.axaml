@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Nonogram.Avalonia.ViewModels"
+        xmlns:views="using:Nonogram.Avalonia.Views"
+        x:Class="Nonogram.Avalonia.Desktop.MainWindow"
+        x:DataType="vm:MainViewModel">
+
+    <DockPanel>
+        <!-- Desktop-specific Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open..." Command="{Binding LoadGameCommand}" InputGesture="Ctrl+O"/>
+                <MenuItem Header="_Save..." Command="{Binding SaveGameCommand}" InputGesture="Ctrl+S"/>
+                <MenuItem Header="_New...">
+
+                    <MenuItem Header="5x5">
+                        <MenuItem Header="Bomb" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="bomb_5x5"/>
+                        <MenuItem Header="Leaf" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="leaf_5x5"/>
+                        <MenuItem Header="Smiley" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="smiley_5x5"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="5"/>
+                    </MenuItem>
+
+                    <MenuItem Header="10x10">
+                        <MenuItem Header="Donut" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="donut_10x10"/>
+                        <MenuItem Header="Book" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="book_10x10"/>
+                        <MenuItem Header="Heart" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="heart_10x10"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="10"/>
+                    </MenuItem>
+
+                    <MenuItem Header="15x15">
+                        <MenuItem Header="Goomba" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="goomba_15x15"/>
+                        <MenuItem Header="Star" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="star_15x15"/>
+                        <MenuItem Header="Wardrobe" Command="{Binding NewGamePredefinedCommand}"
+                                  CommandParameter="wardrobe_15x15"/>
+                        <MenuItem Header="Random" Command="{Binding NewGameRandomCommand}"
+                                  CommandParameter="15"/>
+                    </MenuItem>
+
+                </MenuItem>
+                <MenuItem Header="E_xit" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+        </Menu>
+        <views:GameBoardView />
+    </DockPanel>
+</UserControl>

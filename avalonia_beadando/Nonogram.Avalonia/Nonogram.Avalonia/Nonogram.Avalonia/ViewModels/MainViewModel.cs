@@ -14,7 +14,7 @@ namespace Nonogram.Avalonia.ViewModels
         private NonogramFileData? _data;
 
         private int _boardSize;
-        private int _lives;
+        private string _lives = "3";
         private string _formattedTime = "00:00";
         private bool _isPaused;
         private bool _isGameActive;
@@ -25,8 +25,8 @@ namespace Nonogram.Avalonia.ViewModels
         public event EventHandler<(string Title, string Message)>? MessageRequested;
 
         public ObservableCollection<CellViewModel> Cells { get; } = new();
-        public ObservableCollection<ClueViewModel> RowClues { get; } = new();
-        public ObservableCollection<ClueViewModel> ColumnClues { get; } = new();
+        public ObservableCollection<HintViewModel> RowHints { get; } = new();
+        public ObservableCollection<HintViewModel> ColumnHints { get; } = new();
 
         public int BoardSize
         {
@@ -41,9 +41,9 @@ namespace Nonogram.Avalonia.ViewModels
             }
         }
 
-        public int Lives
+        public string Lives
         {
-            get => _lives;
+            get => "Lives: " + _lives;
             set
             {
                 if (_lives != value)
@@ -56,7 +56,7 @@ namespace Nonogram.Avalonia.ViewModels
 
         public string FormattedTime
         {
-            get => _formattedTime;
+            get => "Time: " + _formattedTime;
             set
             {
                 if (_formattedTime != value)
@@ -230,7 +230,7 @@ namespace Nonogram.Avalonia.ViewModels
         {
             _data = e.data;
             BoardSize = _data.BoardSize;
-            Lives = _data.Lives;
+            Lives = _data.Lives.ToString();
             UpdateFormattedTime(_data.ElapsedTime);
 
             IsPaused = false;
@@ -238,8 +238,8 @@ namespace Nonogram.Avalonia.ViewModels
             _gameTimer.Start();
 
             Cells.Clear();
-            RowClues.Clear();
-            ColumnClues.Clear();
+            RowHints.Clear();
+            ColumnHints.Clear();
 
             for (int y = 0; y < _data.BoardSize; y++)
             {
@@ -262,12 +262,12 @@ namespace Nonogram.Avalonia.ViewModels
 
             for (int y = 0; y < _data.BoardSize; y++)
             {
-                RowClues.Add(new ClueViewModel { Text = e.rowStrings[y] });
+                RowHints.Add(new HintViewModel { Text = e.rowStrings[y] });
             }
 
             for (int x = 0; x < _data.BoardSize; x++)
             {
-                ColumnClues.Add(new ClueViewModel { Text = e.columnStrings[x] });
+                ColumnHints.Add(new HintViewModel { Text = e.columnStrings[x] });
             }
         }
 
@@ -284,11 +284,11 @@ namespace Nonogram.Avalonia.ViewModels
             Cells[i].Category = e.category;
         }
 
-        private void OnLivesSet(object? sender, int lives) => Lives = lives;
+        private void OnLivesSet(object? sender, int lives) => Lives = lives.ToString();
 
-        private void OnRowCleared(object? sender, int rowIndex) => RowClues[rowIndex].IsCleared = true;
+        private void OnRowCleared(object? sender, int rowIndex) => RowHints[rowIndex].IsCleared = true;
 
-        private void OnColumnCleared(object? sender, int colIndex) => ColumnClues[colIndex].IsCleared = true;
+        private void OnColumnCleared(object? sender, int colIndex) => ColumnHints[colIndex].IsCleared = true;
 
         private void OnGameLost(object? sender, EventArgs e)
         {

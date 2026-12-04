@@ -110,7 +110,7 @@
             </Border>
 
             <ItemsControl Grid.Row="1" Grid.Column="0"
-                            ItemsSource="{Binding ColumnClues}"
+                            ItemsSource="{Binding ColumnHints}"
                             IsVisible="{Binding !IsPaused}"
                             Margin="0,0,0,8">
                 <ItemsControl.ItemsPanel>
@@ -119,7 +119,7 @@
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ClueViewModel">
+                    <DataTemplate x:DataType="vm:HintViewModel">
                         <TextBlock Text="{Binding Text}"
                                     Classes="clue"
                                     Classes.cleared="{Binding IsCleared}"
@@ -131,7 +131,7 @@
             </ItemsControl>
 
             <ItemsControl Grid.Row="0" Grid.Column="1"
-                            ItemsSource="{Binding RowClues}"
+                            ItemsSource="{Binding RowHints}"
                             IsVisible="{Binding !IsPaused}"
                             Margin="0,0,8,0">
                 <ItemsControl.ItemsPanel>
@@ -140,7 +140,7 @@
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ClueViewModel">
+                    <DataTemplate x:DataType="vm:HintViewModel">
                         <TextBlock Text="{Binding Text}"
                                     Classes="clue"
                                     Classes.cleared="{Binding IsCleared}"

@@ -14,8 +14,8 @@ namespace Nonogram.Avalonia.Android
 
         protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
         {
-            return base.CustomizeAppBuilder(builder)
-            .WithInterFont();
+            App.CreateView = () => new MainView();
+            return base.CustomizeAppBuilder(builder);
         }
     }
 }

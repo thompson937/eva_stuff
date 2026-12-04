@@ -1,5 +1,6 @@
 ﻿using System;
 using Avalonia;
+using Nonogram.Avalonia.Views;
 
 namespace Nonogram.Avalonia.Desktop;
 
@@ -14,8 +15,11 @@ sealed class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    {
+        App.CreateView = () => new MainWindow();
+
+        return AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            .WithInterFont()
             .LogToTrace();
+    }
 }

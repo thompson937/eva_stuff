@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nonogram.Avalonia.ViewModels"
+             xmlns:views="using:Nonogram.Avalonia.Views"
+             x:Class="Nonogram.Avalonia.Android.MainView"
+             x:DataType="vm:MainViewModel">
+
+    <DockPanel>
+        <!-- Android-specific Touch Toolbar -->
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="8">
+            <Button Content="Open" Command="{Binding LoadGameCommand}" Margin="4" Padding="14,10"/>
+            <Button Content="Save" Command="{Binding SaveGameCommand}" Margin="4" Padding="14,10"/>
+            <Button Content="5x5" Command="{Binding NewGameRandomCommand}" CommandParameter="5" Margin="4" Padding="14,10"/>
+            <Button Content="10x10" Command="{Binding NewGameRandomCommand}" CommandParameter="10" Margin="4" Padding="14,10"/>
+        </WrapPanel>
+
+        <!-- Embedded Shared UI Area -->
+        <views:GameBoardView />
+    </DockPanel>
+</UserControl>

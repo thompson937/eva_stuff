@@ -1,4 +1,5 @@
 ﻿using System;
+using Avalonia.Media;
 using NonogramModel.Model;
 
 namespace Nonogram.Avalonia.ViewModels
@@ -48,7 +49,7 @@ namespace Nonogram.Avalonia.ViewModels
 
         public string DisplayText => Category is CellCategory.EXCLUSION or CellCategory.PERMANENT_EXCLUSION
             ? "X"
-            : string.Empty;
+            : " ";
 
         public bool IsSelected => Category == CellCategory.SELECTION;
 
@@ -70,7 +71,7 @@ namespace Nonogram.Avalonia.ViewModels
         }
     }
 
-    public class ClueViewModel : ViewModelBase
+    public class HintViewModel : ViewModelBase
     {
         private string _text = string.Empty;
         private bool _isCleared;
