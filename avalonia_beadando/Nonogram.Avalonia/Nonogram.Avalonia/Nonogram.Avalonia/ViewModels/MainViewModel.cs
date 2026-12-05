@@ -118,7 +118,7 @@ namespace Nonogram.Avalonia.ViewModels
             ExitCommand = new DelegateCommand(_ => ExitRequested?.Invoke(this, EventArgs.Empty));
         }
 
-        #region Public File Operations (Called by View after StorageProvider dialog)
+        #region Save-Load
 
         public void LoadGameFromFile(string filePath)
         {
@@ -157,7 +157,7 @@ namespace Nonogram.Avalonia.ViewModels
 
         #endregion
 
-        #region Command Handlers
+        #region Commands
 
         private void NewGamePredefined(object? parameter)
         {
