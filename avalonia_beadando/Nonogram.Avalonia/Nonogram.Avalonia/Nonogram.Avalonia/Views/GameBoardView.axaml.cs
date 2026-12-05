@@ -28,11 +28,11 @@ namespace Nonogram.Avalonia.Views
             if (sender is not Control { DataContext: CellViewModel cell } || !cell.IsEnabled)
                 return;
 
-            if (props.IsLeftButtonPressed && cell.SelectCommand.CanExecute(null))
+            if (props.IsLeftButtonPressed)
             {
                 cell.SelectCommand.Execute(null);
             }
-            else if (props.IsRightButtonPressed && cell.ExcludeCommand.CanExecute(null))
+            else if (props.IsRightButtonPressed)
             {
                 cell.ExcludeCommand.Execute(null);
             }

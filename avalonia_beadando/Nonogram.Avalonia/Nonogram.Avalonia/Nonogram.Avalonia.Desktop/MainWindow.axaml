@@ -6,7 +6,6 @@
         x:DataType="vm:MainViewModel">
 
     <DockPanel>
-        <!-- Desktop-specific Menu -->
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="_File">
                 <MenuItem Header="_Open..." Command="{Binding LoadGameCommand}" InputGesture="Ctrl+O"/>
@@ -50,6 +49,7 @@
                 <MenuItem Header="E_xit" Command="{Binding ExitCommand}"/>
             </MenuItem>
         </Menu>
+
         <views:GameBoardView />
     </DockPanel>
 </UserControl>

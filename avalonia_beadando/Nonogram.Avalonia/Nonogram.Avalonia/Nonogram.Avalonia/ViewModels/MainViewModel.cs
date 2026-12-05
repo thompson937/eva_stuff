@@ -17,12 +17,13 @@ namespace Nonogram.Avalonia.ViewModels
         private string _lives = "3";
         private string _formattedTime = "00:00";
         private bool _isPaused;
-        private bool _isGameActive;
+
+        private bool _coverVisible = true;
+        private string _coverMessage = "";
 
         public event EventHandler? LoadGameRequested;
         public event EventHandler? SaveGameRequested;
         public event EventHandler? ExitRequested;
-        public event EventHandler<(string Title, string Message)>? MessageRequested;
 
         public ObservableCollection<CellViewModel> Cells { get; } = new();
         public ObservableCollection<HintViewModel> RowHints { get; } = new();
@@ -81,17 +82,28 @@ namespace Nonogram.Avalonia.ViewModels
             }
         }
 
-        public bool IsGameActive
+        public bool CoverVisible
         {
-            get => _isGameActive;
+            get => _coverVisible;
             set
             {
-                if (_isGameActive != value)
+                if (_coverVisible != value)
                 {
-                    _isGameActive = value;
+                    _coverVisible = value;
                     OnPropertyChanged();
-                    SaveGameCommand.RaseCanExecuteChanged();
-                    TogglePauseCommand.RaseCanExecuteChanged();
+                }
+            }
+        }
+
+        public string CoverMessage
+        {
+            get => _coverMessage;
+            set
+            {
+                if (_coverMessage != value)
+                {
+                    _coverMessage = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -107,14 +119,17 @@ namespace Nonogram.Avalonia.ViewModels
 
         public MainViewModel()
         {
+            CoverVisible = true;
+            CoverMessage = "Nonogram";
+
             _gameTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             _gameTimer.Tick += OnGameTimerTick;
 
             LoadGameCommand = new DelegateCommand(_ => LoadGameRequested?.Invoke(this, EventArgs.Empty));
-            SaveGameCommand = new DelegateCommand(_ => SaveGameRequested?.Invoke(this, EventArgs.Empty), _ => IsGameActive);
+            SaveGameCommand = new DelegateCommand(_ => SaveGameRequested?.Invoke(this, EventArgs.Empty));
             NewGamePredefinedCommand = new DelegateCommand(NewGamePredefined);
             NewGameRandomCommand = new DelegateCommand(NewGameRandom);
-            TogglePauseCommand = new DelegateCommand(TogglePause, _ => IsGameActive);
+            TogglePauseCommand = new DelegateCommand(TogglePause);
             ExitCommand = new DelegateCommand(_ => ExitRequested?.Invoke(this, EventArgs.Empty));
         }
 
@@ -124,7 +139,6 @@ namespace Nonogram.Avalonia.ViewModels
         {
             if (Path.GetExtension(filePath) != ".ngm")
             {
-                MessageRequested?.Invoke(this, ("Error", "Unsupported file format."));
                 return;
             }
 
@@ -134,9 +148,9 @@ namespace Nonogram.Avalonia.ViewModels
                 _data = fm.Load();
                 InitialiseGame(_data);
             }
-            catch (Exception ex)
+            catch
             {
-                MessageRequested?.Invoke(this, ("Error", $"An error occurred:\n{ex.Message}"));
+                return;
             }
         }
 
@@ -149,9 +163,9 @@ namespace Nonogram.Avalonia.ViewModels
                 using INonogramFileManager fm = new NonogramFileManager(filePath);
                 _nonogramModel.SaveGame(fm);
             }
-            catch (Exception ex)
+            catch
             {
-                MessageRequested?.Invoke(this, ("Error", $"An error occurred:\n{ex.Message}"));
+                return;
             }
         }
 
@@ -173,7 +187,8 @@ namespace Nonogram.Avalonia.ViewModels
             }
             catch (Exception ex)
             {
-                MessageRequested?.Invoke(this, ("Error", $"An error occurred:\n{ex.Message}"));
+                CoverVisible = true;
+                CoverMessage = "Error\n" + ex.Message;
             }
         }
 
@@ -196,9 +211,16 @@ namespace Nonogram.Avalonia.ViewModels
         {
             IsPaused = !IsPaused;
             if (IsPaused)
+            {
                 _gameTimer.Stop();
+                CoverVisible = true;
+                CoverMessage = "PAUSED";
+            }
             else
+            {
                 _gameTimer.Start();
+                CoverVisible = false;
+            }
         }
 
         #endregion
@@ -234,7 +256,7 @@ namespace Nonogram.Avalonia.ViewModels
             UpdateFormattedTime(_data.ElapsedTime);
 
             IsPaused = false;
-            IsGameActive = true;
+            CoverVisible = false;
             _gameTimer.Start();
 
             Cells.Clear();
@@ -273,7 +295,7 @@ namespace Nonogram.Avalonia.ViewModels
 
         private void HandleCellAction(int x, int y, CellCategory category)
         {
-            if (!IsGameActive || IsPaused) return;
+            if (IsPaused) return;
             _nonogramModel?.SetBoard(x, y, category);
         }
 
@@ -293,19 +315,21 @@ namespace Nonogram.Avalonia.ViewModels
         private void OnGameLost(object? sender, EventArgs e)
         {
             EndGame();
-            MessageRequested?.Invoke(this, ("Game Lost", "You have lost!"));
+            CoverVisible = true;
+            CoverMessage = "You lost!";
         }
 
         private void OnGameWon(object? sender, EventArgs e)
         {
             EndGame();
-            MessageRequested?.Invoke(this, ("Game Won", "You've WON!"));
+            CoverVisible = true;
+            CoverMessage = "You WON!";
         }
 
         private void EndGame()
         {
             _gameTimer.Stop();
-            IsGameActive = false;
+            IsPaused = true;
             foreach (var cell in Cells)
             {
                 cell.IsGameOver = true;

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NonogramTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0f14c0f7d519323608f910dfdab90bc53de5588")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+67402fb4c540bd49cb65817faadae78e63e2883c")]
 [assembly: System.Reflection.AssemblyProductAttribute("NonogramTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NonogramTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

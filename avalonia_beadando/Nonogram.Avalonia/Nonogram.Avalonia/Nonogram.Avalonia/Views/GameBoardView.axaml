@@ -39,31 +39,32 @@
     </UserControl.Styles>
 
     <DockPanel>
-        <!-- Status Bar (Lives, Timer, Pause Button) -->
-        <Border DockPanel.Dock="Top" Background="#F0F0F0" Padding="24,8" BorderBrush="#CCCCCC">
-            <Grid ColumnDefinitions="Auto, *, Auto, *, Auto">
+        <!-- Top -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+            <TextBlock Text="{Binding Lives}" FontWeight="Bold" FontSize="15"
+                       VerticalAlignment="Center"
+                       Padding="5,0"/>
 
-                <TextBlock Grid.Column="0" Text="{Binding Lives}" FontWeight="Bold" Foreground="Crimson"/>
+            <TextBlock Text="{Binding FormattedTime}" FontWeight="Bold" FontSize="15"
+                       VerticalAlignment="Center"
+                       Padding="5,0"/>
 
-                <TextBlock Grid.Column="1" Text="{Binding FormattedTime}" FontFamily="Consolas" FontSize="15"/>
+            <Button
+                    Content="{Binding PlayPauseButtonText}"
+                    Command="{Binding TogglePauseCommand}"
+                    Width="80"
+                    HorizontalContentAlignment="Center"/> 
 
-
-                <Button Grid.Column="2"
-                        Content="{Binding PlayPauseButtonText}"
-                        Command="{Binding TogglePauseCommand}"
-                        Width="80"
-                        HorizontalContentAlignment="Center"/>
-            </Grid>
-        </Border>
+        </StackPanel>
 
         <!-- Játéktér -->
         <Grid Margin="16" RowDefinitions="Auto, *" ColumnDefinitions="Auto, *">
             <!-- Pause Overlay -->
             <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2"
                     Background="#EAEAEA"
-                    IsVisible="{Binding IsPaused}"
+                    IsVisible="{Binding CoverVisible}"
                     ZIndex="10">
-                <TextBlock Text="PAUSED"
+                <TextBlock Text="{Binding CoverMessage}"
                            FontSize="24"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"
@@ -87,21 +88,6 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Viewbox>
-            <!-- <Viewbox Grid.Row="1" Grid.Column="0" Stretch="Uniform" IsVisible="{Binding !IsPaused}" Margin="0,0,0,0">
-                <ItemsControl Width="300" ItemsSource="{Binding ColumnClues}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid Rows="1" Columns="{Binding BoardSize}"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ClueViewModel">
-                            <TextBlock Text="{Binding Text}" Classes="clue" Classes.cleared="{Binding IsCleared}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Top" TextAlignment="Center"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </Viewbox> -->
 
             <!-- Sorok -->
             <Viewbox Grid.Row="0" Grid.Column="1" IsVisible="{Binding !IsPaused}" Height="500" Width="200">
@@ -120,23 +106,8 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Viewbox>
-            <!-- <Viewbox Grid.Row="0" Grid.Column="1" Stretch="Uniform" IsVisible="{Binding !IsPaused}" Margin="0,0,0,0">
-                <ItemsControl Height="300" ItemsSource="{Binding RowClues}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid Columns="1" Rows="{Binding BoardSize}"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ClueViewModel">
-                            <TextBlock Text="{Binding Text}" Classes="clue" Classes.cleared="{Binding IsCleared}"
-                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </Viewbox> -->
 
-            <!-- Pálya Viewbox -->
+            <!-- Pálya -->
             <Viewbox Grid.Row="0" Grid.Column="0" Stretch="Uniform" IsVisible="{Binding !IsPaused}"
                      Width="500" Height="500">
                 <ItemsControl ItemsSource="{Binding Cells}">
@@ -152,22 +123,12 @@
                                         Classes.selected="{Binding IsSelected}"
                                         Command="{Binding SelectCommand}"
                                         PointerEntered="OnCellPointerEntered"
+                                        PointerPressed="OnCellPointerPressed"
                                         >
                                     <TextBlock Text="{Binding DisplayText}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                               FontFamily="Consolas"/>
+                                               FontFamily="Consolas, Roboto Mono, monospace"/>
                                 </Button>
                         </DataTemplate>
-                        <!-- <DataTemplate x:DataType="vm:CellViewModel">
-                            <Border Classes="cell"
-                                    Classes.selected="{Binding IsSelected}"
-                                    IsEnabled="{Binding IsEnabled}"
-                                    PointerPressed="OnCellPointerPressed"
-                                    PointerEntered="OnCellPointerEntered">
-                                <Viewbox Margin="4">
-                                    <TextBlock Text="{Binding DisplayText}" FontFamily="Consolas" FontWeight="Bold" Foreground="Black"/>
-                                </Viewbox>
-                            </Border>
-                        </DataTemplate> -->
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Viewbox>

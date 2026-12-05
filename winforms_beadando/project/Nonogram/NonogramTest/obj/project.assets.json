@@ -1129,14 +1129,14 @@
           }
         }
       },
-      "NonogramModel/1.0.0": {
+      "Nonogram.Model/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "compile": {
-          "bin/placeholder/NonogramModel.dll": {}
+          "bin/placeholder/Nonogram.Model.dll": {}
         },
         "runtime": {
-          "bin/placeholder/NonogramModel.dll": {}
+          "bin/placeholder/Nonogram.Model.dll": {}
         }
       }
     }
@@ -2404,37 +2404,37 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "NonogramModel/1.0.0": {
+    "Nonogram.Model/1.0.0": {
       "type": "project",
-      "path": "../NonogramModel/NonogramModel.csproj",
-      "msbuildProject": "../NonogramModel/NonogramModel.csproj"
+      "path": "../../../../avalonia_beadando/Nonogram.Avalonia/Nonogram.Avalonia.Model/Nonogram.Model.csproj",
+      "msbuildProject": "../../../../avalonia_beadando/Nonogram.Avalonia/Nonogram.Avalonia.Model/Nonogram.Model.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "MSTest >= 4.0.2",
       "Moq >= 4.21.0",
-      "NonogramModel >= 1.0.0"
+      "Nonogram.Model >= 1.0.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\KO8DQJ\\.nuget\\packages\\": {},
+    "C:\\Users\\thoma\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\NonogramTest.csproj",
+      "projectUniqueName": "C:\\Users\\thoma\\eva\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\NonogramTest.csproj",
       "projectName": "NonogramTest",
-      "projectPath": "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\NonogramTest.csproj",
-      "packagesPath": "C:\\Users\\KO8DQJ\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\obj\\",
+      "projectPath": "C:\\Users\\thoma\\eva\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\NonogramTest.csproj",
+      "packagesPath": "C:\\Users\\thoma\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\thoma\\eva\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramTest\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\KO8DQJ\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\thoma\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -2451,8 +2451,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramModel\\NonogramModel.csproj": {
-              "projectPath": "C:\\Users\\KO8DQJ\\Documents\\eva_stuff\\winforms_beadando\\project\\Nonogram\\NonogramModel\\NonogramModel.csproj"
+            "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia.Model\\Nonogram.Model.csproj": {
+              "projectPath": "C:\\Users\\thoma\\eva\\eva_stuff\\avalonia_beadando\\Nonogram.Avalonia\\Nonogram.Avalonia.Model\\Nonogram.Model.csproj"
             }
           }
         }
@@ -2499,7 +2499,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../../winforms_beadando/project/Nonogram/NonogramTest/NonogramTest.csproj" />
   <Project Path="Nonogram.Avalonia.Model/Nonogram.Model.csproj" />
   <Project Path="Nonogram.Avalonia/Nonogram.Avalonia.Android/Nonogram.Avalonia.Android.csproj">
     <Deploy />

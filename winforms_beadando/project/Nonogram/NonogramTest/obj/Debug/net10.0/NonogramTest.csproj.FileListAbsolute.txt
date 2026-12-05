@@ -267,8 +267,6 @@ C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\MSTest.TestFramework.Extensions.dll
-C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\NonogramModel.dll
-C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\NonogramModel.pdb
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\MSTest.TestFramework.Extensions.xml
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\obj\Debug\net10.0\NonogramTest.csproj.AssemblyReference.cache
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\obj\Debug\net10.0\NonogramTest.GeneratedMSBuildEditorConfig.editorconfig
@@ -287,3 +285,5 @@ C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\obj
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\Input\valid_file.ngm
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\Input\random_text.ngm
 C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\Input\bad_board_size.ngm
+C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\Nonogram.Model.dll
+C:\Users\thoma\eva\eva_stuff\winforms_beadando\project\Nonogram\NonogramTest\bin\Debug\net10.0\Nonogram.Model.pdb
