@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BitcoinMonitor.classic/BitcoinMonitor.classic.csproj" />
+  <Project Path="BitcoinMonitor.Model/BitcoinMonitor.Model.csproj" />
+  <Project Path="BitcoinMonitor.Reactive/BitcoinMonitor.Reactive.csproj" />
+</Solution>
